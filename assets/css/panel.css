@@ -1,0 +1,50 @@
+/* Hintwise help button + drawer. Loaded only on screens where the button is shown; every selector targets the button's own .hintwise-help markup. */
+.hintwise-help { --hintwise-accent: #2f6b4f; position: fixed; bottom: 24px; z-index: 100000; font-size: 14px; }
+.hintwise-help--right { right: 24px; }
+.hintwise-help--left { left: 184px; }
+.hintwise-help--left.hintwise-help--menu-folded { left: 60px; }
+.hintwise-help--left.hintwise-help--fullscreen { left: 24px; }
+@media (max-width: 960px) { .hintwise-help--left { left: 60px; } }
+@media (max-width: 782px) { .hintwise-help--left { left: 16px; } .hintwise-help--right { right: 16px; } .hintwise-help { bottom: 16px; } }
+
+.hintwise-help__button { position: relative; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--hintwise-accent); color: #fff; font-size: 24px; font-weight: 700; line-height: 48px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .22); transition: transform .15s ease; }
+.hintwise-help__button:hover { transform: scale(1.06); }
+.hintwise-help__button:focus-visible { outline: 3px solid #72aee6; outline-offset: 2px; }
+.hintwise-help__count { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #d63638; color: #fff; font-size: 11px; line-height: 20px; font-weight: 700; }
+.hintwise-help.is-seen .hintwise-help__count { background: #1d2327; }
+
+.hintwise-drawer { position: absolute; bottom: 60px; width: 380px; max-width: calc(100vw - 32px); max-height: min(640px, calc(100vh - 140px)); display: flex; flex-direction: column; background: #fff; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, .25); overflow: hidden; }
+.hintwise-help--right .hintwise-drawer { right: 0; }
+.hintwise-help--left .hintwise-drawer { left: 0; }
+.hintwise-drawer[hidden] { display: none; }
+.hintwise-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--hintwise-accent); color: #fff; }
+.hintwise-drawer__head h2 { margin: 0; font-size: 15px; color: #fff; }
+.hintwise-drawer__close { border: 0; background: transparent; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.hintwise-drawer__search { padding: 10px 16px; border-bottom: 1px solid #f0f0f1; }
+.hintwise-drawer__search input { width: 100%; border-radius: 16px; padding: 4px 12px; }
+.hintwise-drawer__body { overflow: auto; padding: 4px 16px 16px; }
+.hintwise-drawer h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: #646970; margin: 12px 0 6px; }
+.hintwise-drawer ul { margin: 0 0 12px; }
+.hintwise-drawer li { margin: 0 0 4px; }
+.hintwise-drawer__open, .hintwise-drawer__tour { display: block; width: 100%; text-align: left; padding: 8px 10px; border: 1px solid #dcdcde; border-radius: 6px; background: #fff; color: #1d2327; font-size: 14px; cursor: pointer; }
+.hintwise-drawer__open:hover, .hintwise-drawer__tour:hover { border-color: var(--hintwise-accent); color: var(--hintwise-accent); }
+.hintwise-drawer__tour::before { content: "\f230"; font-family: dashicons; margin-right: 6px; vertical-align: -2px; color: var(--hintwise-accent); }
+.hintwise-drawer__back { margin-top: 10px; border: 0; border-radius: 3px; background: none; color: var(--hintwise-accent); cursor: pointer; padding: 2px 6px 2px 0; font-size: 13px; }
+.hintwise-drawer__back:focus { outline: none; }
+.hintwise-drawer__back:focus-visible { box-shadow: 0 0 0 2px var(--hintwise-accent); }
+.hintwise-drawer__doc h3 { text-transform: none; letter-spacing: 0; font-size: 17px; color: #1d2327; }
+.hintwise-drawer .hintwise-content { font-size: 14px; line-height: 1.6; }
+.hintwise-drawer .hintwise-content p, .hintwise-drawer .hintwise-content li { font-size: 14px; }
+.hintwise-drawer .hintwise-content ul { list-style: disc; padding-left: 1.3em; }
+.hintwise-drawer .hintwise-content ol { list-style: decimal; padding-left: 1.3em; }
+.hintwise-drawer .hintwise-content img { max-width: 100%; height: auto; }
+.hintwise-drawer .hintwise-content iframe { max-width: 100%; }
+.hintwise-drawer .hintwise-tip, .hintwise-drawer .hintwise-warn { padding: 10px 12px; border-radius: 6px; }
+.hintwise-drawer .hintwise-tip { background: color-mix(in srgb, var(--hintwise-accent) 9%, #fff); }
+.hintwise-drawer .hintwise-warn { background: #fcf5e3; }
+.hintwise-drawer__results li a { font-weight: 600; text-decoration: none; }
+.hintwise-drawer__results li p { margin: 2px 0 8px; color: #50575e; font-size: 12px; }
+.hintwise-contact--drawer { margin-top: 12px; padding: 10px 12px; border: 1px solid #dcdcde; border-left: 4px solid var(--hintwise-accent); border-radius: 6px; }
+.hintwise-contact--drawer h3 { margin: 0 0 4px; }
+.hintwise-contact--drawer p { margin: 0; line-height: 1.6; }
+.hintwise-drawer .hintwise-contact--drawer h3 { text-transform: none; letter-spacing: 0; color: #1d2327; font-size: 14px; margin: 0 0 4px; }
